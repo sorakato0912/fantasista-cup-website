@@ -8,8 +8,10 @@
     const ENTRY_APP_BASE = "https://entry.fantasista-cup.com";
 
     async function fetchOpenTournaments() {
+        // 開催日を過ぎた大会は、ステータスが「募集中」のままでも出さない（日本時間の今日まで）
+        const today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
         const res = await fetch(
-            SUPABASE_URL + "/rest/v1/tournaments?select=*&status=in." + encodeURIComponent("(募集中,開催決定,残りわずか)") + "&order=event_date.asc.nullslast,event_start_time.asc.nullslast",
+            SUPABASE_URL + "/rest/v1/tournaments?select=*&status=in." + encodeURIComponent("(募集中,開催決定,残りわずか)") + "&or=" + encodeURIComponent("(event_date.gte." + today + ",event_date.is.null)") + "&order=event_date.asc.nullslast,event_start_time.asc.nullslast",
             { headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY } }
         );
         if (!res.ok) throw new Error("failed to fetch tournaments");
@@ -378,7 +380,6 @@
 
     async function loadEntryTournaments() {
         // 一覧がないトップページでも、競技別カードと「次の大会」カードのために取得する
-        const listEl = document.getElementById("entryTournamentList");
         try {
             const tournaments = await fetchOpenTournaments();
             const results = [];
@@ -397,10 +398,8 @@
             showNextTournament();
             if (typeof window.refreshSportTabPanels === "function") window.refreshSportTabPanels();
         } catch (err) {
-            // 取得に失敗しても、下にある「エントリーサイトを開く」ボタンは常に表示されているため、
-            // ここでは読み込み中表示を静かに消すだけに留める
+            // 取得に失敗したときは、HTMLに書き出してある一覧（自動公開が作ったもの）をそのまま残す
             cachedTournaments = [];
-            if (listEl) listEl.innerHTML = "";
             if (typeof window.refreshSportTabPanels === "function") window.refreshSportTabPanels();
         }
     }

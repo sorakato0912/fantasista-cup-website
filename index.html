@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 👑 SEO対策：title / meta description -->
     <title>奈良のサッカー・フットサル大会ならFantasista Cup｜個人参加OK</title>
-    <meta name="description" content="奈良県で開催する社会人向けのサッカー・フットサル・PK大会「Fantasista Cup」。チームでも1人での個人参加でも申し込めます。競技性と楽しさの両立をコンセプトに、本気で盛り上がれる舞台を用意しています。">
+    <meta name="description" content="奈良県橿原市を中心に、サッカー・フットサル・PK大会を開催する「Fantasista Cup」。社会人・学生のチームはもちろん、1人からの個人参加もOK。フットサル大会は月1回、優勝賞金10万円のPK大会や、優勝チームにユニフォームを贈る大会も開催しています。">
 
     <!-- 👑 Google Search Console 所有権確認用タグ（旧ドメイン fantasista-cup.netlify.app 用） -->
     <meta name="google-site-verification" content="NaG1CsOhAkvqA2yUGtalt2Fjw0bN6QDO5IGluiKl8pA" />
@@ -29,7 +29,7 @@
     <meta property="og:url" content="https://fantasista-cup.com/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="奈良のサッカー・フットサル大会ならFantasista Cup｜個人参加OK">
-    <meta property="og:description" content="奈良県で開催する社会人向けのサッカー・フットサル・PK大会「Fantasista Cup」。チームでも1人での個人参加でも申し込めます。競技性と楽しさの両立をコンセプトに、本気で盛り上がれる舞台を用意しています。">
+    <meta property="og:description" content="奈良県橿原市を中心に、サッカー・フットサル・PK大会を開催する「Fantasista Cup」。社会人・学生のチームはもちろん、1人からの個人参加もOK。フットサル大会は月1回、優勝賞金10万円のPK大会や、優勝チームにユニフォームを贈る大会も開催しています。">
     <meta property="og:image" content="https://fantasista-cup.com/rogo2.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="奈良のサッカー・フットサル大会ならFantasista Cup｜個人参加OK">
@@ -237,61 +237,98 @@
        Fantasista Cupを親イベント、Vol.1〜Vol.3を subEvent として構造化。
        Vol.3は2026-11-14開催・ヤタガラスフィールドで確定（2026-10-08更新）。
        ========================================== -->
+    <!-- static-ld -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SportsEvent",
-      "name": "Fantasista Cup",
-      "sport": "サッカー",
-      "startDate": "2026-05-23T17:00:00+09:00",
-      "description": "Fantasista Cupは、奈良県橿原市を中心に開催される11人制エンジョイサッカー大会です。「競技の質とエンジョイの精神が融合する、新たなサッカー大会」をコンセプトに、大人が本気で楽しめる舞台を提供しています。",
-      "location": {
-        "@type": "Place",
-        "name": "橿原多目的運動公園（ヤタガラスフィールド）",
-        "address": {
-          "@type": "PostalAddress",
-          "addressRegion": "奈良県",
-          "addressLocality": "橿原市",
-          "addressCountry": "JP"
-        }
-      },
-      "organizer": {
-        "@type": "Organization",
-        "name": "Fantasista Cup 運営事務局",
-        "email": "fantasista.cup.soccer@gmail.com",
-        "url": "https://fantasista-cup.com/"
-      },
-      "subEvent": [
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Fantasista Cup 運営事務局",
+          "email": "fantasista.cup.soccer@gmail.com",
+          "url": "https://fantasista-cup.com/"
+        },
         {
           "@type": "SportsEvent",
-          "name": "Fantasista Cup Vol.1",
-          "sport": "サッカー",
-          "startDate": "2026-05-23T17:00:00+09:00",
-          "endDate": "2026-05-23T21:00:00+09:00",
+          "name": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup",
+          "sport": "フットサル",
+          "startDate": "2027-01-23T11:00:00+09:00",
+          "endDate": "2027-01-23T13:00:00+09:00",
           "eventStatus": "https://schema.org/EventScheduled",
           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "location": {
             "@type": "Place",
-            "name": "グリーンフィールドかつらぎ",
+            "name": "FEELスポーツパーク橿原",
             "address": {
               "@type": "PostalAddress",
               "addressRegion": "奈良県",
+              "addressLocality": "橿原市",
+              "streetAddress": "豊田町330番地",
               "addressCountry": "JP"
             }
           },
           "organizer": {
             "@type": "Organization",
             "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
             "url": "https://fantasista-cup.com/"
-          }
+          },
+          "url": "https://fantasista-cup.com/blog-entry-9c1561c2",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "基本料金",
+              "price": 17800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/9c1561c2-afce-4807-b779-81ca0cf6f59a"
+            }
+          ]
         },
         {
           "@type": "SportsEvent",
-          "name": "Fantasista Cup Vol.2",
+          "name": "【大会に個人参加】【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup",
+          "sport": "フットサル",
+          "startDate": "2027-01-23T11:00:00+09:00",
+          "endDate": "2027-01-23T13:00:00+09:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "FEELスポーツパーク橿原",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "奈良県",
+              "addressLocality": "橿原市",
+              "streetAddress": "豊田町330番地",
+              "addressCountry": "JP"
+            }
+          },
+          "organizer": {
+            "@type": "Organization",
+            "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
+            "url": "https://fantasista-cup.com/"
+          },
+          "url": "https://fantasista-cup.com/blog-entry-f884fa31",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "個人参加費",
+              "price": 1500,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/f884fa31-d801-46d0-b801-513cf5f3e04b"
+            }
+          ]
+        },
+        {
+          "@type": "SportsEvent",
+          "name": "【優勝景品：最大15人分オリジナルユニフォーム作成権】Fantasista Soccer Championship Vol.4",
           "sport": "サッカー",
-          "startDate": "2026-08-08T17:00:00+09:00",
-          "endDate": "2026-08-08T21:00:00+09:00",
-          "eventStatus": "https://schema.org/EventCancelled",
+          "startDate": "2027-02-20T18:00:00+09:00",
+          "endDate": "2027-02-20T21:00:00+09:00",
+          "eventStatus": "https://schema.org/EventScheduled",
           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "location": {
             "@type": "Place",
@@ -300,55 +337,177 @@
               "@type": "PostalAddress",
               "addressRegion": "奈良県",
               "addressLocality": "橿原市",
+              "streetAddress": "雲梯町323-2",
               "addressCountry": "JP"
             }
           },
           "organizer": {
             "@type": "Organization",
             "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
             "url": "https://fantasista-cup.com/"
-          }
+          },
+          "url": "https://fantasista-cup.com/blog-entry-e77ecc23",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "基本料金",
+              "price": 24800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/e77ecc23-ec21-4dde-a1a9-63bfb197879d"
+            },
+            {
+              "@type": "Offer",
+              "name": "早期割引",
+              "price": 22800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/e77ecc23-ec21-4dde-a1a9-63bfb197879d"
+            },
+            {
+              "@type": "Offer",
+              "name": "リピート割（過去大会参加者限定）",
+              "price": 20800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/e77ecc23-ec21-4dde-a1a9-63bfb197879d"
+            }
+          ]
         },
         {
           "@type": "SportsEvent",
-          "name": "Fantasista Cup Vol.3",
-          "sport": "Soccer",
-          "startDate": "2026-11-14T18:00:00+09:00",
-          "endDate": "2026-11-14T21:00:00+09:00",
+          "name": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup",
+          "sport": "フットサル",
+          "startDate": "2027-02-27T11:00:00+09:00",
+          "endDate": "2027-02-27T13:00:00+09:00",
           "eventStatus": "https://schema.org/EventScheduled",
           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "description": "奈良県橿原市・ヤタガラスフィールド（人工芝・ナイター照明）で開催する社会人向け11人制サッカー大会。最大6チーム。",
           "location": {
             "@type": "Place",
-            "name": "橿原多目的運動公園 ヤタガラスフィールド",
+            "name": "FEELスポーツパーク橿原",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "雲梯町323-2",
               "addressRegion": "奈良県",
               "addressLocality": "橿原市",
+              "streetAddress": "豊田町330番地",
               "addressCountry": "JP"
             }
           },
           "organizer": {
             "@type": "Organization",
             "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
             "url": "https://fantasista-cup.com/"
           },
-          "offers": {
-            "@type": "Offer",
-            "price": 21800,
-            "priceCurrency": "JPY",
-            "availability": "https://schema.org/SoldOut",
-            "url": "https://entry.fantasista-cup.com/home",
-            "validFrom": "2026-10-03T00:00:00+09:00"
-          }
+          "url": "https://fantasista-cup.com/blog-entry-e37b24f1",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "基本料金",
+              "price": 17800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/e37b24f1-30f2-4132-baf5-fd53d0b512ea"
+            }
+          ]
+        },
+        {
+          "@type": "SportsEvent",
+          "name": "【優勝賞金：¥100,000】Fantasista PK Championship Vol.1",
+          "sport": "PK大会",
+          "startDate": "2027-03-14T17:00:00+09:00",
+          "endDate": "2027-03-14T20:00:00+09:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "グリーンフィールドかつらぎ",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "奈良県",
+              "addressLocality": "葛城市",
+              "streetAddress": "疋田301番～309番1",
+              "addressCountry": "JP"
+            }
+          },
+          "organizer": {
+            "@type": "Organization",
+            "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
+            "url": "https://fantasista-cup.com/"
+          },
+          "url": "https://fantasista-cup.com/blog-pk-vol1-entry",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "基本料金",
+              "price": 12800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/35c4986d-ed0f-4944-901a-3de2b9bc9357"
+            },
+            {
+              "@type": "Offer",
+              "name": "複数チーム割",
+              "price": 11800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/35c4986d-ed0f-4944-901a-3de2b9bc9357"
+            },
+            {
+              "@type": "Offer",
+              "name": "2026年度卒高校3年生限定割",
+              "price": 10800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/35c4986d-ed0f-4944-901a-3de2b9bc9357"
+            }
+          ]
+        },
+        {
+          "@type": "SportsEvent",
+          "name": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup",
+          "sport": "フットサル",
+          "startDate": "2027-03-27T11:00:00+09:00",
+          "endDate": "2027-03-27T13:00:00+09:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "FEELスポーツパーク橿原",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "奈良県",
+              "addressLocality": "橿原市",
+              "streetAddress": "豊田町330番地",
+              "addressCountry": "JP"
+            }
+          },
+          "organizer": {
+            "@type": "Organization",
+            "name": "Fantasista Cup 運営事務局",
+            "email": "fantasista.cup.soccer@gmail.com",
+            "url": "https://fantasista-cup.com/"
+          },
+          "url": "https://fantasista-cup.com/blog-entry-0ea11ccb",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "基本料金",
+              "price": 17800,
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "url": "https://entry.fantasista-cup.com/apply/0ea11ccb-d909-4296-a6aa-4332ff3189c6"
+            }
+          ]
         }
       ]
     }
     </script>
+    <!-- /static-ld -->
     <script src="meta-pixel.js" defer></script>
     <!-- これから開催する大会の構造化データを、管理画面の大会データで自動更新する -->
-    <script src="tournament-ld.js" defer></script>
 </head>
 <body>
 
@@ -457,7 +616,7 @@
         <div class="hero-content">
             <p class="hero-sub">Fantasista Cup<span class="sr-only">（奈良県橿原市のサッカー大会）</span></p>
             <h1 class="hero-title" data-i18n="hero.title">大人が純粋に<br class="br-sp">熱狂できる舞台を</h1>
-            <span class="sr-only">奈良県で開催する11人制エンジョイサッカー大会 Fantasista Cup</span>
+            <span class="sr-only">奈良・橿原のサッカー・フットサル・PK大会 Fantasista Cup（チーム・個人参加OK）</span>
             <div class="gold-line"></div>
             <a href="tournaments.html" class="btn-gold" data-i18n="hero.cta">大会に参加する</a>
         </div>
@@ -673,6 +832,21 @@
                     <div class="entry-list-link">
                         <p class="entry-list-link-lead" data-i18n="entry.listLead">募集中の大会は、大会一覧ページですべてご覧いただけます。</p>
                         <a href="tournaments.html" class="btn-action entry-list-link-btn" data-i18n="entry.listBtn">大会一覧を見る</a>
+                    </div>
+
+                    <!-- 各大会の案内記事へのリンク（scripts/publish-entry-articles.mjs が書き出す） -->
+                    <div class="tournament-guide">
+                        <!-- static-guide -->
+                        <p class="tournament-guide-lead">各大会の詳しい案内（日程・参加費・賞品・よくある質問）</p>
+                        <ul class="tournament-guide-list">
+                            <li><a href="blog-entry-9c1561c2.html">2027年1月23日（土） 【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup</a></li>
+                            <li><a href="blog-entry-f884fa31.html">2027年1月23日（土） 【大会に個人参加】【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup</a></li>
+                            <li><a href="blog-entry-e77ecc23.html">2027年2月20日（土） 【優勝景品：最大15人分オリジナルユニフォーム作成権】Fantasista Soccer Championship Vol.4</a></li>
+                            <li><a href="blog-entry-e37b24f1.html">2027年2月27日（土） 【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup</a></li>
+                            <li><a href="blog-pk-vol1-entry.html">2027年3月14日（日） 【優勝賞金：¥100,000】Fantasista PK Championship Vol.1</a></li>
+                            <li><a href="blog-entry-0ea11ccb.html">2027年3月27日（土） 【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup</a></li>
+                        </ul>
+                        <!-- /static-guide -->
                     </div>
 
                     <!-- 大会参加までの流れ（ステップタイムライン） -->

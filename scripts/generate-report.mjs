@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Fantasista Cup 大会レポート自動生成スクリプト
-// 使い方: node scripts/generate-report.mjs scripts/report-data/vol3.json
+// 使い方: node scripts/generate-report.mjs scripts/report-data/vol3.json [--update]
+//   --update: 既存の記事を作り直す（BLOG一覧のカードとsitemapのlastmodは差し替え）。
+//             data JSONに "updatedISO" を書くと、記事に更新日を表示する
 //
 // data JSONのblocks配列に書いた内容から blog-volX-report.html を生成し、
 // blog.html（一覧）と sitemap.xml に新記事を自動で差し込みます。
@@ -19,6 +21,7 @@ if (!dataPath) {
   process.exit(1);
 }
 const dryRun = process.argv.includes('--dry-run');
+const update = process.argv.includes('--update');
 
 const data = JSON.parse(readFileSync(path.resolve(dataPath), 'utf8'));
 
@@ -32,7 +35,7 @@ for (const key of required) {
 
 const slugFile = `${data.slug}.html`;
 const outPath = path.join(ROOT, slugFile);
-if (!dryRun && existsSync(outPath)) {
+if (!dryRun && !update && existsSync(outPath)) {
   console.error(`${slugFile} は既に存在します。上書きを避けるため中断しました。`);
   process.exit(1);
 }
@@ -40,6 +43,10 @@ if (!dryRun && existsSync(outPath)) {
 function esc(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+// 構造化データ用：HTMLのタグを外した文
+const plain = (str) => String(str).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const faqItems = data.blocks.filter((b) => b.type === 'faq').flatMap((b) => b.items);
+const updatedISO = data.updatedISO || data.dateISO;
 
 // blocks -> 記事本文HTML（blog-vol1-report.htmlの構造に合わせる）
 function renderBlocks(blocks) {
@@ -58,6 +65,7 @@ function renderBlocks(blocks) {
       html += '                    <div class="article-section">\n';
       inSection = true;
     } else if (block.type === 'p') {
+      if (!block.html && !block.text) continue; // 自動で埋める段落が空のとき
       const indent = inSection ? '                        ' : '                    ';
       html += `${indent}<p>${block.html || esc(block.text)}</p>\n`;
     } else if (block.type === 'list') {
@@ -75,12 +83,33 @@ function renderBlocks(blocks) {
       if (block.caption) {
         html += `                    <p class="article-photo-caption">${esc(block.caption)}</p>\n`;
       }
+    } else if (block.type === 'apply') {
+      // 申込ページへの直リンク（本文の上部・下部に置く）
+      closeSection();
+      html += '                    <div class="article-apply">\n';
+      html += `                        <a href="${esc(block.href)}" class="btn-gold" target="_blank" rel="noopener noreferrer">${esc(block.text)}</a>\n`;
+      if (block.note) html += `                        <p>${block.note}</p>\n`;
+      html += '                    </div>\n';
+    } else if (block.type === 'faq') {
+      // よくある質問。同じ内容をFAQPageの構造化データにも出す
+      closeSection();
+      html += `                    <h2>${esc(block.title || 'よくある質問')}</h2>\n`;
+      html += '                    <div class="article-section">\n';
+      html += '                        <dl class="article-faq">\n';
+      for (const item of block.items) {
+        html += `                            <dt>${esc(item.q)}</dt>\n`;
+        html += `                            <dd>${item.a}</dd>\n`;
+      }
+      html += '                        </dl>\n';
+      html += '                    </div>\n';
     } else if (block.type === 'cta') {
       closeSection();
       html += '                    <div class="article-cta">\n';
       html += `                        <p>${esc(block.label)}</p>\n`;
       html += '                        <div class="article-cta-buttons">\n';
-      html += '                            <a href="tournaments.html" class="btn-action-white">大会一覧を見る</a>\n';
+      html += block.applyHref
+        ? `                            <a href="${esc(block.applyHref)}" class="btn-action-white" target="_blank" rel="noopener noreferrer">${esc(block.applyText || 'この大会に申し込む')}</a>\n`
+        : '                            <a href="tournaments.html" class="btn-action-white">大会一覧を見る</a>\n';
       html += `                            <a href="${esc(block.href)}" class="btn-action-white">${esc(block.text)}</a>\n`;
       html += '                        </div>\n';
       html += '                        <div style="margin-top: 18px;">\n';
@@ -106,6 +135,7 @@ const ldItems = [{
   '@type': 'Article',
   headline: data.pageTitle,
   datePublished: data.dateISO,
+  dateModified: updatedISO,
   author: { '@type': 'Organization', name: 'Fantasista Cup 運営事務局' },
   publisher: { '@type': 'Organization', name: 'Fantasista Cup 運営事務局' },
   image: absImage,
@@ -120,7 +150,7 @@ if (data.event) {
     '@context': 'https://schema.org',
     '@type': 'SportsEvent',
     name: ev.name,
-    sport: 'サッカー',
+    sport: ev.sport || 'サッカー',
     startDate: ev.startDate,
     endDate: ev.endDate,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -139,12 +169,26 @@ if (data.event) {
     image: absImage,
     description: data.metaDescription,
     organizer: ORGANIZER,
-    offers: {
+    // 料金プランが複数ある大会は、本文と同じプランをすべて載せる
+    offers: (ev.offers || [{ price: ev.price }]).filter((o) => o.price != null).map((o) => ({
       '@type': 'Offer',
-      price: ev.price,
+      ...(o.name ? { name: o.name } : {}),
+      price: o.price,
       priceCurrency: 'JPY',
-      url: 'https://entry.fantasista-cup.com/home',
-    },
+      availability: 'https://schema.org/InStock',
+      url: ev.url || 'https://entry.fantasista-cup.com/home',
+    })),
+  });
+}
+if (faqItems.length) {
+  ldItems.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(item.a) },
+    })),
   });
 }
 
@@ -371,6 +415,40 @@ const reportHtml = `<!DOCTYPE html>
             font-size: 0.8rem;
             color: var(--text-muted);
             margin: -18px 0 30px;
+        }
+        .page-header .blog-updated {
+            margin-left: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .article-apply {
+            text-align: center;
+            margin: 0 0 36px;
+        }
+        .article-apply p {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .article-body .article-faq dt {
+            font-weight: bold;
+            color: var(--navy-dark);
+            line-height: 1.8;
+            margin-top: 18px;
+        }
+        .article-body .article-faq dt::before {
+            content: 'Q. ';
+            color: var(--gold-dark);
+        }
+        .article-body .article-faq dd {
+            margin: 6px 0 0;
+            line-height: 2;
+            color: var(--text-color);
+        }
+        .article-body .article-faq a,
+        .article-apply p a {
+            color: var(--gold-dark);
+            font-weight: bold;
         }
         .article-cta {
             margin-top: 50px;
@@ -677,8 +755,8 @@ const reportHtml = `<!DOCTYPE html>
     <main>
         <!-- PAGE HEADER -->
         <div class="page-header">
-            <p class="blog-date">${esc(data.dateDisplay)}</p>
-            <h1 class="article-title">${esc(data.pageTitle)}</h1>
+            <p class="blog-date">${esc(data.dateDisplay)}${updatedISO !== data.dateISO ? `<span class="blog-updated">更新 ${esc(updatedISO.replace(/-/g, '.'))}</span>` : ''}</p>
+            <h1 class="article-title">${esc(data.h1 || data.pageTitle)}</h1>
         </div>
 
         <!-- ARTICLE SECTION -->
@@ -748,7 +826,11 @@ if (insertAt === -1) {
   process.exit(1);
 }
 const insertPos = insertAt + comingSoonCloseMarker.length;
-const updatedBlogHtml = blogHtml.slice(0, insertPos) + newCard + blogHtml.slice(insertPos);
+// 更新のときは、同じ記事のカードを差し替える（位置は変えない）
+const oldCard = new RegExp(`                    <a href="${slugFile.replace(/\./g, '\\.')}" class="blog-card">[\\s\\S]*?</a>\n\n`);
+const updatedBlogHtml = update && oldCard.test(blogHtml)
+  ? blogHtml.replace(oldCard, () => newCard)
+  : blogHtml.slice(0, insertPos) + newCard + blogHtml.slice(insertPos);
 
 // --- sitemap.xml: 新記事のURLを追加し、/blogのlastmodを更新 ---
 const sitemapPath = path.join(ROOT, 'sitemap.xml');
@@ -756,16 +838,15 @@ let sitemapXml = readFileSync(sitemapPath, 'utf8');
 const siteBase = 'https://fantasista-cup.com';
 const newUrlEntry = `    <url>
         <loc>${siteBase}/${data.slug}</loc>
-        <lastmod>${data.dateISO}</lastmod>
+        <lastmod>${updatedISO}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
 </urlset>`;
-sitemapXml = sitemapXml.replace('</urlset>', newUrlEntry);
-sitemapXml = sitemapXml.replace(
-  /(<loc>https:\/\/fantasista-cup\.com\/blog<\/loc>\s*<lastmod>)[^<]+(<\/lastmod>)/,
-  `$1${data.dateISO}$2`
-);
+const lastmodOf = (loc) => new RegExp(`(<loc>${siteBase.replace(/\./g, '\\.')}/${loc}</loc>\\s*<lastmod>)[^<]+(</lastmod>)`);
+if (lastmodOf(data.slug).test(sitemapXml)) sitemapXml = sitemapXml.replace(lastmodOf(data.slug), `$1${updatedISO}$2`);
+else sitemapXml = sitemapXml.replace('</urlset>', newUrlEntry);
+sitemapXml = sitemapXml.replace(lastmodOf('blog'), `$1${updatedISO}$2`);
 
 if (dryRun) {
   console.log(`[dry-run] ${slugFile} を生成予定（書き込みはしません）`);

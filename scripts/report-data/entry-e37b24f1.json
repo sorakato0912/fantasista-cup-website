@@ -1,28 +1,41 @@
 {
   "tournamentId": "e37b24f1-30f2-4132-baf5-fd53d0b512ea",
-  "volume": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）",
+  "volume": "Fantasista Futsal Cup",
   "slug": "blog-entry-e37b24f1",
   "dateISO": "2026-11-27",
   "dateDisplay": "2026.11.27",
-  "pageTitle": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー） 参加チーム募集｜2027年2月27日・奈良県橿原市のフットサル大会",
-  "metaDescription": "2027年2月27日（土）11:00〜、奈良県橿原市のFEELスポーツパーク橿原で「【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）」を開催。最大6チーム、参加費17,800円。エントリー受付中です。",
+  "pageTitle": "奈良・橿原 フットサル大会 社会人チーム募集｜優勝賞品ユニフォーム作成権 2027年2月27日 Fantasista Futsal Cup",
+  "metaDescription": "2027年2月27日（土）11:00〜13:00、奈良県橿原市のFEELスポーツパーク橿原で開催する5人制フットサル大会。社会人・学生チームが参加でき、参加費は1チーム17,800円、定員6チーム。優勝チームにはm2craft様協賛のオリジナルユニフォーム作成権（最大7着）。",
   "ogImage": "recruit-cover.jpg",
-  "ogImageAlt": "Fantasista Cup 参加チーム募集",
-  "cardExcerpt": "2027年2月27日（土）11:00〜、奈良県橿原市のFEELスポーツパーク橿原で「【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）」を開催。最大6チーム、参加費17,800円。エントリー受付中です。",
+  "ogImageAlt": "Fantasista Futsal Cup 2027年2月27日 奈良・橿原のフットサル大会 参加チーム募集",
+  "cardExcerpt": "2027年2月27日（土）11:00〜13:00、奈良県橿原市のFEELスポーツパーク橿原で開催する5人制フットサル大会。社会人・学生チームが参加でき、参加費は1チーム17,800円、定員6チーム。優勝チームにはm2craft様協賛のオリジナルユニフォーム作成権（最大7着）。",
   "event": {
-    "name": "【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）",
+    "name": "Fantasista Futsal Cup（2027年2月27日）",
+    "sport": "フットサル",
     "startDate": "2027-02-27T11:00:00+09:00",
     "endDate": "2027-02-27T13:00:00+09:00",
     "venue": "FEELスポーツパーク橿原",
     "region": "奈良県",
     "locality": "橿原市",
     "street": "豊田町330番地",
-    "price": 17800
+    "url": "https://entry.fantasista-cup.com/apply/e37b24f1-30f2-4132-baf5-fd53d0b512ea",
+    "offers": [
+      {
+        "name": "基本料金",
+        "price": 17800
+      }
+    ]
   },
   "blocks": [
     {
       "type": "p",
-      "text": "「【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）」の参加チーム募集を開始しました。2027年2月27日（土）11:00〜、奈良県橿原市のFEELスポーツパーク橿原で開催します。本気で楽しめる舞台を用意して、みなさんのエントリーをお待ちしています。"
+      "html": "奈良県橿原市のFEELスポーツパーク橿原で、社会人・学生チームが参加できる5人制のフットサル大会「Fantasista Futsal Cup」を2027年2月27日（土）11:00〜13:00に開催します。優勝チームには<a href=\"blog-sponsor-m2craft.html\">m2craft様</a>協賛のオリジナルユニフォーム作成権（最大7着）を贈呈します。参加費は1チーム17,800円、定員は6チーム（先着順）です。"
+    },
+    {
+      "type": "apply",
+      "href": "https://entry.fantasista-cup.com/apply/e37b24f1-30f2-4132-baf5-fd53d0b512ea",
+      "text": "2月27日の大会に申し込む",
+      "note": "料金・キャンセル規定は申込ページでご確認ください。1人で参加したい方は<a href=\"blog-entry-f884fa31.html\">個人参加のページ</a>をご覧ください。"
     },
     {
       "type": "h2",
@@ -35,16 +48,116 @@
           "text": "日時：2027年2月27日（土）11:00〜13:00"
         },
         {
-          "text": "会場：FEELスポーツパーク橿原（奈良県橿原市）"
+          "text": "会場：FEELスポーツパーク橿原（奈良県橿原市豊田町330番地）"
         },
         {
-          "text": "種目：フットサル"
+          "text": "種目：フットサル（5人制）"
         },
         {
-          "text": "定員：最大6チーム（先着順）"
+          "text": "対象・レベル：社会人・大学生／エンジョイ"
         },
         {
-          "text": "参加費（基本料金）：1チーム 17,800円"
+          "text": "定員：6チーム（先着順・定員に達し次第締め切り）"
+        },
+        {
+          "text": "参加費：1チーム 17,800円"
+        },
+        {
+          "text": "保証試合数：3試合"
+        },
+        {
+          "text": "優勝賞品：オリジナルオーダーユニフォーム 人数分（最大7着）"
+        },
+        {
+          "text": "無料キャンセル：2027年2月5日（金）12:00まで"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "月1回開催のフットサル大会"
+    },
+    {
+      "type": "p",
+      "text": "Fantasista Futsal Cupは、FEELスポーツパーク橿原で月1回開催しています。開催予定の大会は次のとおりです。"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "html": "<a href=\"blog-entry-9c1561c2.html\">2027年1月23日（土）11:00〜13:00の大会</a>・個人参加も受付中"
+        },
+        {
+          "html": "2027年2月27日（土）11:00〜13:00（この大会）"
+        },
+        {
+          "html": "<a href=\"blog-entry-0ea11ccb.html\">2027年3月27日（土）11:00〜13:00の大会</a>"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "優勝賞品：オリジナルユニフォーム作成権"
+    },
+    {
+      "type": "p",
+      "html": "優勝チームには、<a href=\"blog-sponsor-m2craft.html\">m2craft様</a>にご協賛いただいたオリジナルオーダーユニフォームを人数分（最大7着）お作りします。大会終了後に運営からデザインカタログをお送りしますので、ご希望のデザインを<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でお送りください。発注完了から2週間程度で発送します。"
+    },
+    {
+      "type": "p",
+      "text": "※賞品の内容は、協賛企業の都合等により変更となる場合があります。"
+    },
+    {
+      "type": "h2",
+      "text": "参加できるチーム・レベル感"
+    },
+    {
+      "type": "p",
+      "html": "対象・レベルは「社会人・大学生／エンジョイ」です。社会人チーム、大学のサークル、職場や学生時代の仲間で組んだチームなど、フットサルを楽しみたいチームのご参加をお待ちしています。レベルが合うか不安な場合は、お申し込みの前に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でご相談ください。"
+    },
+    {
+      "type": "h2",
+      "text": "ルール・持ち物"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "text": "公式フットサルルールを基本に、5人制・オフサイドなしで行います"
+        },
+        {
+          "text": "シューズ：トレーニングシューズ・フットサルシューズを使用できます（スパイクは禁止）"
+        },
+        {
+          "text": "レガース（すね当て）の着用は必須です"
+        },
+        {
+          "text": "激しいチャージと、ボールを持っている選手へのスライディングは禁止です"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "html": "大会中の怪我・事故は自己責任となります。お申し込みの前に<a href=\"https://docs.google.com/document/d/13nxzj1NFBiLmNA7dtRuVJYEKlLv0t-iBZhMaN70QSP8/edit?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\">安全管理・免責事項</a>を必ずご確認ください。"
+    },
+    {
+      "type": "h2",
+      "text": "お支払い・キャンセル"
+    },
+    {
+      "type": "list",
+      "items": [
+        {
+          "text": "お支払い：指定口座へのお振り込み（振込先はお申し込み後にメッセージでご案内）、または当日現地での現金払い（事務手数料として参加費に2,000円を加算）"
+        },
+        {
+          "text": "お振り込みの期限：振込案内の送信から1週間以内（大会前日まで）"
+        },
+        {
+          "text": "無料キャンセル：2027年2月5日（金）12:00まで（大会開催日の22日前の正午）。それ以降は参加費の全額がかかります"
+        },
+        {
+          "text": "最少開催チーム数：大会前日の18時に3チーム未満の場合は中止となります"
         }
       ]
     },
@@ -56,7 +169,13 @@
       "type": "list",
       "items": [
         {
+          "text": "会場：FEELスポーツパーク橿原"
+        },
+        {
           "text": "住所：奈良県橿原市豊田町330番地"
+        },
+        {
+          "html": "地図：<a href=\"https://www.google.com/maps/search/?api=1&amp;query=FEEL%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84%E3%83%91%E3%83%BC%E3%82%AF%E6%A9%BF%E5%8E%9F\" target=\"_blank\" rel=\"noopener noreferrer\">Googleマップで見る</a>"
         }
       ]
     },
@@ -66,21 +185,47 @@
     },
     {
       "type": "p",
-      "text": "「競技の質とエンジョイの精神が融合する、新たなサッカー大会」をコンセプトに、大人が本気で楽しめる舞台を奈良でつくっています。社会人チーム、草サッカーチーム、学生時代の仲間で組んだチームなど、本気で楽しみたいチームのご参加をお待ちしています。"
+      "html": "Fantasista Cupは「競技の質とエンジョイの精神が融合する大会」をコンセプトに、奈良県橿原市を中心にサッカー・フットサル・PK大会を開催しています。大会は<a href=\"blog-sponsor-m2craft.html\">m2craft様</a>・<a href=\"blog-sponsor-nara-brewing.html\">奈良醸造様</a>などのパートナーに支えられています。"
     },
     {
-      "type": "h2",
-      "text": "エントリー方法"
+      "type": "faq",
+      "items": [
+        {
+          "q": "初めて大会に出るチームでも参加できますか？",
+          "a": "対象・レベルは「社会人・大学生／エンジョイ」です。レベルが合うか不安な場合は、お申し込みの前に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でご相談ください。"
+        },
+        {
+          "q": "人数が足りない場合はどうすればいいですか？",
+          "a": "人数がそろわない場合は、お申し込みの前に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でご相談ください。2月27日の大会は現在、チームでの参加のみ受け付けています。1人で参加したい方は<a href=\"blog-entry-f884fa31.html\">個人参加のページ</a>で受付中の日程をご確認ください。"
+        },
+        {
+          "q": "レガース（すね当て）は必要ですか？",
+          "a": "必須です。レガースを着けずにプレーして怪我をした場合も、運営は責任を負いかねます。"
+        },
+        {
+          "q": "怪我や事故があった場合はどうなりますか？",
+          "a": "大会中の怪我・事故は自己責任となります。お申し込みの前に<a href=\"https://docs.google.com/document/d/13nxzj1NFBiLmNA7dtRuVJYEKlLv0t-iBZhMaN70QSP8/edit?usp=sharing\" target=\"_blank\" rel=\"noopener noreferrer\">安全管理・免責事項</a>をご確認ください。"
+        },
+        {
+          "q": "キャンセル料はかかりますか？",
+          "a": "2027年2月5日（金）12:00までは無料です。それ以降は理由にかかわらず参加費の全額がかかります。"
+        }
+      ]
     },
     {
-      "type": "p",
-      "text": "エントリーは「大会一覧を見る」からエントリーサイトにアクセスし、「【優勝賞品：オリジナルユニフォーム作成権】Fantasista Futsal Cup（コピー）」を選んでお申し込みください。定員の6チームに達し次第、受付を締め切ります。お振込先や当日のご案内は大会公式LINEでお送りします。"
+      "type": "apply",
+      "href": "https://entry.fantasista-cup.com/apply/e37b24f1-30f2-4132-baf5-fd53d0b512ea",
+      "text": "2月27日の大会に申し込む",
+      "note": "お振込先や当日のご案内は<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>とメッセージでお送りします。"
     },
     {
       "type": "cta",
-      "label": "お問い合わせ",
+      "label": "エントリー・お問い合わせ",
+      "applyHref": "https://entry.fantasista-cup.com/apply/e37b24f1-30f2-4132-baf5-fd53d0b512ea",
+      "applyText": "この大会に申し込む",
       "text": "お問い合わせはこちら",
       "href": "index.html#contact"
     }
-  ]
+  ],
+  "updatedISO": "2026-12-08"
 }
