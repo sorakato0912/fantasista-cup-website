@@ -75,7 +75,7 @@
     },
     {
       "type": "p",
-      "html": "対象・レベルは「社会人・大学生／エンジョイ」です。申し込みフォームでは、サッカー・フットサルの経験（未経験／経験あり（趣味程度）／経験あり（部活・クラブ等））を伺います。久しぶりにプレーする方など、不安な点があればお申し込みの前に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でご相談ください。"
+      "html": "対象・レベルは「社会人・大学生／エンジョイ」です。申し込みフォームでは、サッカー・フットサルの経験（未経験／経験あり（趣味程度）／経験あり（部活・クラブ等））を伺います。久しぶりにプレーする方など、不安な点があればお申し込みの前にエントリーサイトの<a href=\"https://entry.fantasista-cup.com/messages\" target=\"_blank\" rel=\"noopener noreferrer\">メッセージ</a>でご相談ください。"
     },
     {
       "type": "h2",
@@ -107,7 +107,7 @@
       "type": "list",
       "items": [
         {
-          "html": "集合時間など当日のご案内：お申し込み後に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でお送りします"
+          "html": "集合時間など当日のご案内：お申し込み後、エントリーサイトの<a href=\"https://entry.fantasista-cup.com/messages\" target=\"_blank\" rel=\"noopener noreferrer\">メッセージ</a>でお送りします"
         },
         {
           "text": "お支払い：お申し込み後にメッセージでご案内します（指定口座へのお振り込み、または当日現地での現金払い）"
@@ -164,7 +164,7 @@
         },
         {
           "q": "経験が少なくても参加できますか？",
-          "a": "対象・レベルは「社会人・大学生／エンジョイ」です。不安な点があれば、お申し込みの前に<a href=\"https://lin.ee/rGbe5tV\" target=\"_blank\" rel=\"noopener noreferrer\">大会公式LINE</a>でご相談ください。"
+          "a": "対象・レベルは「社会人・大学生／エンジョイ」です。不安な点があれば、お申し込みの前にエントリーサイトの<a href=\"https://entry.fantasista-cup.com/messages\" target=\"_blank\" rel=\"noopener noreferrer\">メッセージ</a>でご相談ください。"
         },
         {
           "q": "参加費の支払い方法は？",
