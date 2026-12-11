@@ -1,0 +1,42 @@
+{
+  "volume": "Vol.3",
+  "slug": "blog-vol3-report",
+  "dateISO": "2026-12-11",
+  "dateDisplay": "2026.12.11",
+  "pageTitle": "Fantasista Cup Vol.3 大会レポート｜奈良のサッカー大会、王者は「ブロビーズ」",
+  "metaDescription": "2026年11月14日、奈良県橿原市のヤタガラスフィールドで開催されたFantasista Cup第3回大会のレポート。王者「ブロビーズ」や参加チームの紹介、次回Vol.4のお知らせなど。",
+  "ogImage": "Vol.3優勝チーム.jpg",
+  "ogImageAlt": "Fantasista Cup Vol.3 優勝チーム ブロビーズ",
+  "cardExcerpt": "11月14日（土）、橿原のヤタガラスフィールドで第3回大会を開催しました。4チームが熱戦を繰り広げ、王者に輝いたのは「ブロビーズ」。大会の様子をお届けします。",
+  "blocks": [
+    { "type": "p", "text": "2026年11月14日（土）18:00〜21:00、奈良県橿原市の橿原多目的運動公園 ヤタガラスフィールドで「Fantasista Soccer Championship Vol.3」を開催しました。ナイター照明に照らされた人工芝のピッチで、4チームが本気の11人制サッカーをぶつけ合いました。ご参戦いただいたすべてのフットボーラーの皆様に、心より感謝申し上げます。" },
+
+    { "type": "h2", "text": "CHAMPION：ブロビーズ" },
+    { "type": "p", "text": "激戦を制し、Vol.3の王者の座を掴み取ったのは「ブロビーズ」。優勝おめでとうございます！" },
+    { "type": "photo", "src": "Vol.3優勝チーム.jpg", "alt": "Fantasista Cup Vol.3 優勝チーム ブロビーズ", "caption": "CHAMPION「ブロビーズ」" },
+
+    { "type": "h2", "text": "優勝賞品：オリジナルユニフォーム15人分" },
+    { "type": "p", "text": "優勝したブロビーズには、オリジナルユニフォーム15人分が贈られました。次の試合では、王者の新しいユニフォーム姿が見られるのが楽しみです。" },
+
+    { "type": "h2", "text": "CONTENDERS（参加チーム紹介）" },
+    { "type": "p", "text": "熱いゲームでピッチを沸かせてくれたのは、以下のチームの皆様です（順不同）。" },
+    { "type": "list", "items": [
+      { "text": "ブロビーズ" },
+      { "text": "モリスポ" },
+      { "html": "FCかんきも（<a href=\"https://www.instagram.com/fc_kankimo/\" target=\"_blank\" rel=\"noopener noreferrer\">@fc_kankimo</a>）" },
+      { "html": "モナリFC（<a href=\"https://www.instagram.com/monari_fc/\" target=\"_blank\" rel=\"noopener noreferrer\">@monari_fc</a>）" }
+    ] },
+    { "type": "p", "text": "Vol.1から続けて参戦してくれたチーム、今回初めて参加してくれたチーム。大人が本気で熱狂し、互いにリスペクトし合える——そんな時間が、今回もこのピッチにありました。" },
+
+    { "type": "h2", "text": "次なる舞台：Vol.4は2月20日（土）開催" },
+    { "type": "p", "text": "次回「Fantasista Soccer Championship Vol.4」の開催が決定しています。王者ブロビーズの防衛か、新たな挑戦者の戴冠か。参戦をお待ちしています。" },
+    { "type": "list", "items": [
+      { "text": "日時：2027年2月20日（土）18:00〜21:00" },
+      { "text": "会場：橿原多目的運動公園（ヤタガラスフィールド）（奈良県橿原市）" },
+      { "text": "優勝賞品：オリジナルユニフォーム作成権（最大15名分）" },
+      { "html": "大会の詳細は<a href=\"blog-entry-e77ecc23.html\">Vol.4の募集記事</a>をご覧ください" }
+    ] },
+
+    { "type": "cta", "label": "Vol.4のエントリーはこちらから", "applyHref": "https://entry.fantasista-cup.com/apply/e77ecc23-ec21-4dde-a1a9-63bfb197879d", "applyText": "Vol.4に申し込む", "text": "大会一覧を見る", "href": "tournaments.html" }
+  ]
+}
