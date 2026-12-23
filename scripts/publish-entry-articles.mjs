@@ -298,7 +298,7 @@ ${[...new Set(guides)].join('\n')}
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       location: { '@type': 'Place', name: t.venue, address: { '@type': 'PostalAddress', addressRegion: region, addressLocality: locality, streetAddress: street, addressCountry: 'JP' } },
       organizer: ORGANIZER,
-      ...(guideOf(t) ? { url: `https://fantasista-cup.com/${guideOf(t)}` } : {}),
+      url: `${APPLY_BASE}${t.id}`,
       ...(offers.length ? { offers: offers.map((o) => ({ '@type': 'Offer', ...(o.name ? { name: o.name } : {}), price: o.price, priceCurrency: 'JPY', availability: 'https://schema.org/InStock', url: `${APPLY_BASE}${t.id}` })) } : {}),
     };
   });
