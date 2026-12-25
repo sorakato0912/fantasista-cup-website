@@ -1499,18 +1499,20 @@ body {
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    margin-bottom: 24px;
-    border: 1px solid rgba(10, 17, 40, 0.15);
-    background-color: var(--white);
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 0.9rem;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 20px;
     cursor: pointer;
 }
 
 .entry-filter-toggle i {
-    color: var(--gold-dark);
+    color: #9ca3af;
     margin-right: 8px;
 }
 
@@ -1575,29 +1577,35 @@ body {
 
 /* ==========================================================================
    👑 ENTRY セクション：募集中の大会カード
-   エントリーサイト（/home）と同じ形式：カード全体がリンク、左に情報・右に残り枠
+   エントリーサイト（/apply）の大会カードと同じ見た目：カード全体がリンク、
+   左に情報・右に受付状況と参加数。書体もエントリーサイトと同じゴシック体
    ========================================================================== */
+.entry-card,
+.floating-cta-body,
+.entry-filter-bar,
+.entry-filter-toggle {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    font-feature-settings: "palt";
+}
+
 .entry-card {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-    padding: 14px 16px;
-    border: 1px solid rgba(10, 17, 40, 0.14);
-    border-left: 3px solid var(--gold-dark);
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
     border-radius: 8px;
     background: #fff;
-    box-shadow: 0 2px 8px rgba(10, 17, 40, 0.04);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     color: inherit;
     text-align: left;
     text-decoration: none;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .entry-card:hover {
     border-color: var(--gold-bright);
-    box-shadow: 0 8px 20px rgba(10, 17, 40, 0.08);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .entry-card:focus-visible {
@@ -1610,92 +1618,100 @@ body {
     min-width: 0;
 }
 
-.entry-card-date {
+.entry-card-badges {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 6px;
     margin: 0;
-    color: var(--gold-dark);
-    font-size: 0.78rem;
-    font-weight: 700;
 }
 
-.entry-card-sport {
-    padding: 1px 8px;
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    border-radius: 999px;
-    background: rgba(212, 175, 55, 0.1);
-    font-size: 0.65rem;
+.entry-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
     white-space: nowrap;
+}
+.entry-badge.is-team { border-color: var(--navy-dark); background: var(--navy-dark); color: #fff; }
+.entry-badge.is-individual { border-color: #d4af37; background: #d4af37; color: var(--navy-dark); }
+.entry-badge.is-sport { border-color: rgba(212, 175, 55, 0.6); background: #fff; color: #aa7c11; }
+.entry-badge.is-open { border-color: rgba(22, 163, 74, 0.4); background: #f0fdf4; color: #15803d; }
+.entry-badge.is-soon { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+.entry-badge.is-wait { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
+.entry-badge.is-closed { border-color: #d1d5db; background: #f3f4f6; color: #6b7280; }
+
+.entry-card-date {
+    margin: 4px 0 0;
+    color: #aa7c11;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.5;
 }
 
 .entry-card-title {
-    margin: 4px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
     color: var(--navy-dark);
-    font-size: 1.05rem;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 1.4;
+    letter-spacing: normal;
+    line-height: 1.375;
 }
 
+.entry-card-tag,
 .entry-card-venue {
     margin: 2px 0 0;
     overflow: hidden;
-    color: var(--text-muted);
-    font-size: 0.85rem;
     text-overflow: ellipsis;
     white-space: nowrap;
+    line-height: 1.5;
+}
+.entry-card-tag { color: #aa7c11; font-size: 12px; font-weight: 600; }
+.entry-card-venue { margin-top: 4px; color: #6b7280; font-size: 13px; }
+
+/* 中身のない行・枠は出さない */
+.entry-badge:empty,
+.entry-card-tag:empty,
+.entry-card-venue:empty,
+.entry-card-slots:empty {
+    display: none;
 }
 
-.entry-card-remaining {
+/* 右の枠：受付状況と参加数 */
+.entry-card-slots {
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 6px 10px;
-    border: 1px solid rgba(212, 175, 55, 0.4);
+    justify-content: center;
+    gap: 6px;
+    width: 96px;
+    padding: 8px 0;
     border-radius: 6px;
-    background: #fff;
-    line-height: 1.2;
+    background: rgba(10, 17, 40, 0.05);
+}
+
+.entry-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--navy-dark);
+    font-weight: 700;
     white-space: nowrap;
 }
-
-.entry-card-remaining .num {
-    color: var(--gold-dark);
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-.entry-card-remaining .num.full {
-    color: #c0392b;
-}
-
-.entry-card-remaining .unit {
-    margin-top: 2px;
-    color: var(--text-faint);
-    font-size: 0.72rem;
-}
-
-/* チーム＋個人の大会で、チームの残りと個人の残りを区切る線 */
-.entry-card-remaining .unit-sep {
-    align-self: stretch;
-    margin: 4px 0;
-    border-top: 1px solid rgba(212, 175, 55, 0.25);
-}
-
-/* 個人参加の大会：スポーツ名の横の「個人参加」ラベル */
-.entry-card-individual {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 1px 8px;
-    border-radius: 999px;
-    background: var(--navy-dark);
-    color: #f3e5ab;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    vertical-align: middle;
-}
+.entry-slot-label { color: #6b7280; font-size: 11px; line-height: 16px; }
+.entry-slot-count { font-size: 13px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.entry-slot-count b { font-size: 22px; font-weight: inherit; }
+.entry-slot-count small { font-size: 11px; }
+.entry-slot-left { color: #aa7c11; font-size: 12px; line-height: 16px; }
 
 /* ==========================================================================
    👑 STAFF / SPONSOR ページ共通：見出し・項目にアイコンを添える汎用クラス
@@ -2475,6 +2491,10 @@ body {
     .sport-panel-inner {
         padding: 32px 18px;
     }
+    /* 日時が1行に収まるよう、大会カードは枠いっぱいに広げる */
+    .sport-panel-list {
+        margin: 0 -18px;
+    }
     .sport-panels {
         min-height: 380px;
     }
@@ -2594,21 +2614,6 @@ body {
     }
 }
 
-/* 大会ステータス（開催決定=安心感の緑、残りわずか=緊急性の赤） */
-.entry-card-status {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 1px 8px;
-    border-radius: 999px;
-    color: #fff;
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    vertical-align: middle;
-}
-.entry-card-status.is-confirmed { background: #15803d; }
-.entry-card-status.is-few { background: #dc2626; }
-
 /* 各大会の案内記事へのリンク（大会一覧・トップのENTRY。scripts/publish-entry-articles.mjs が書き出す） */
 .tournament-guide {
     margin: 0 0 24px;
@@ -2623,16 +2628,4 @@ body {
     list-style: none;
     padding: 0;
     margin: 0;
-}
-.tournament-guide-list li {
-    padding: 6px 0;
-    border-bottom: 1px dashed rgba(10, 17, 40, 0.12);
-    line-height: 1.7;
-    font-size: 0.9rem;
-}
-.tournament-guide-list a {
-    color: var(--navy-dark);
-    text-decoration: underline;
-    text-decoration-color: var(--gold-bright);
-    text-underline-offset: 3px;
 }

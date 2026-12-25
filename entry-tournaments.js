@@ -274,64 +274,101 @@
         return (window.fcDict && window.fcDict[key]) || fallback;
     }
 
-    // 「5/23 17:00-21:00」のような表示形式。開始・終了時刻が未設定の場合は日付のみ表示する
+    // 「2027/1/23（土） 11:00-13:00」の形（エントリーサイトと同じ）。日本語以外では曜日を付けない
     function formatDateTime(dateStr, startTime, endTime) {
         if (!dateStr) return t("entry.dateTBD", "開催日未定");
-        const parts = dateStr.split("-");
-        const md = parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10);
-        if (startTime && endTime) {
-            return md + " " + startTime.slice(0, 5) + "-" + endTime.slice(0, 5);
-        }
-        return md;
+        const parts = dateStr.split("-").map(Number);
+        const weekday = window.fcDict ? "" : "（" + "日月火水木金土"[new Date(dateStr + "T00:00:00Z").getUTCDay()] + "）";
+        const time = startTime && endTime ? " " + startTime.slice(0, 5) + "-" + endTime.slice(0, 5) : "";
+        return parts.join("/") + weekday + time;
     }
 
-    // エントリーサイト（/home）の大会カードと同じ形式：カード全体が申込ページへのリンク、
-    // 左に競技・日時／大会名／会場、右に残り枠。参加費は表示しない（コンパクトさ優先）
-    function renderCard(tournament, remaining, individual) {
-        const acceptsTeams = tournament.entry_mode !== "individual";
-        const individualOpen = individual && individual.individual_status !== "不成立";
-        const isFull = acceptsTeams
-            ? remaining !== null && remaining <= 0
-            : !individualOpen || individual.remaining <= 0;
-        const teamHtml = !acceptsTeams || remaining === null
-            ? ""
-            : '<span class="num' + (remaining <= 0 ? " full" : "") + '">' + t("entry.remainingPrefix", "残り") + ' ' + remaining + '</span><span class="unit">/ ' + teamCapacityOf(tournament) + ' ' + t("entry.teamsUnit", "チーム") + '</span>';
-        // 個人参加の残りは、チームと同じく「残り ○ / ○ 人」の形で表示する（単位は必ず人）
-        const individualHtml = !individualOpen
-            ? ""
-            : (teamHtml ? '<span class="unit-sep"></span>' : "") +
-              '<span class="num' + (individual.remaining <= 0 ? " full" : "") + '">' + t("entry.remainingPrefix", "残り") + ' ' + individual.remaining + '</span>' +
-              '<span class="unit">/ ' + (individual.individual_capacity || 0) + ' ' + t("entry.peopleUnit", "人") + '</span>';
-        const remainingHtml = teamHtml || individualHtml
-            ? '<div class="entry-card-remaining">' + teamHtml + individualHtml + '</div>'
-            : "";
+    // 登録名の先頭の【】を外し、大会名と賞品などの表記に分ける（エントリーサイトの splitTournamentName と同じ）
+    function splitName(name) {
+        const tags = [];
+        let title = (name || "").trim();
+        for (let m; (m = title.match(/^【([^】]*)】\s*/)); title = title.slice(m[0].length)) {
+            if (m[1].indexOf("個人参加") === -1) tags.push(m[1]);
+        }
+        return { title: title || name, tag: tags.join("／") };
+    }
 
-        const wrap = document.createElement("a");
-        wrap.className = "entry-card";
-        wrap.href = ENTRY_APP_BASE + "/apply/" + tournament.id;
-        wrap.target = "_blank";
-        wrap.rel = "noopener noreferrer";
-        wrap.innerHTML =
+    // 受付状況のバッジ。判定はエントリーサイトの entryAvailability.ts と同じ
+    // （手入力の「開催決定」「残りわずか」は使わず、締切と残り枠から計算する）
+    const BADGES = [
+        { cls: "is-open", key: "entry.badgeOpen", text: "受付中" },
+        { cls: "is-soon", key: "entry.badgeSoon", text: "まもなく締切" },
+        { cls: "is-wait", key: "entry.badgeWait", text: "キャンセル待ち" },
+        { cls: "is-closed", key: "entry.badgeClosed", text: "受付終了" }
+    ];
+    function badgeIndex(tournament, deadline, remaining) {
+        const limit = deadline
+            ? new Date(deadline).getTime()
+            : tournament.event_date
+                ? new Date(tournament.event_date + "T" + (tournament.event_start_time || "00:00").slice(0, 5) + ":00+09:00").getTime()
+                : Infinity;
+        if (Date.now() > limit) return 3;
+        if (remaining <= 0) return 2;
+        return limit - Date.now() <= 3 * 24 * 60 * 60 * 1000 || remaining <= 2 ? 1 : 0;
+    }
+
+    // 右の枠：受付状況のバッジと、「参加中 3/7人」「残り4枠」
+    function slotsHtml(tournament, remaining, individual) {
+        const lines = [];
+        const states = [];
+        if (tournament.entry_mode !== "individual" && remaining !== null) {
+            lines.push({ left: remaining, capacity: teamCapacityOf(tournament), unit: t("entry.teamsUnit", "チーム") });
+            states.push(badgeIndex(tournament, tournament.entry_deadline, remaining));
+        }
+        if (individual && individual.individual_status !== "不成立") {
+            lines.push({ left: individual.remaining, capacity: individual.individual_capacity || 0, unit: t("entry.peopleUnit", "人") });
+            states.push(badgeIndex(tournament, tournament.individual_deadline || tournament.entry_deadline, individual.remaining));
+        }
+        if (!lines.length) return "";
+        const badge = BADGES[Math.min.apply(null, states)];
+        return '<span class="entry-badge ' + badge.cls + '">' + t(badge.key, badge.text) + '</span>' +
+            lines.map(function (l) {
+                return '<div class="entry-slot"><span class="entry-slot-label">' + t("entry.joined", "参加中") + '</span>' +
+                    '<span class="entry-slot-count"><b>' + Math.max(l.capacity - l.left, 0) + '</b>/' + l.capacity + '<small>' + l.unit + '</small></span>' +
+                    '<span class="entry-slot-left">' + t("entry.slotsLeft", "残り{n}枠").replace("{n}", Math.max(l.left, 0)) + '</span></div>';
+            }).join("");
+    }
+
+    // エントリーサイト（/apply）の大会カードと同じ中身を el に入れる。
+    // 左に参加方法・競技／日時／大会名／賞品／会場、右に受付状況と参加数
+    function fillCard(el, tournament, remaining, individual) {
+        const mode = tournament.entry_mode || "team";
+        el.innerHTML =
             '<div class="entry-card-info">' +
-                '<p class="entry-card-date"><span class="entry-card-sport"></span>' +
-                (tournament.entry_mode && tournament.entry_mode !== "team" ? '<span class="entry-card-individual">' + t("entry.individualLabel", "個人参加") + '</span>' : "") +
-                (tournament.status === "開催決定" || tournament.status === "残りわずか" ? '<span class="entry-card-status is-' + (tournament.status === "開催決定" ? "confirmed" : "few") + '">' + tournament.status + '</span>' : "") +
-                '<span class="entry-card-datetext"></span></p>' +
+                '<p class="entry-card-badges">' +
+                (mode !== "individual" ? '<span class="entry-badge is-team">' + t("entry.teamLabel", "チーム参加") + '</span>' : "") +
+                (mode !== "team" ? '<span class="entry-badge is-individual">' + t("entry.individualLabel", "個人参加") + '</span>' : "") +
+                '<span class="entry-badge is-sport"></span></p>' +
+                '<p class="entry-card-date"></p>' +
                 '<h3 class="entry-card-title"></h3>' +
+                '<p class="entry-card-tag"></p>' +
                 '<p class="entry-card-venue"></p>' +
             '</div>' +
-            remainingHtml;
+            '<div class="entry-card-slots" data-nosnippet>' + slotsHtml(tournament, remaining, individual) + '</div>';
 
-        // 大会名・会場名はユーザー入力値のため、XSS対策としてtextContentで安全に挿入する
-        const sportEl = wrap.querySelector(".entry-card-sport");
-        if (tournament.sport_category) sportEl.textContent = tournament.sport_category;
-        else sportEl.remove();
-        wrap.querySelector(".entry-card-datetext").textContent = formatDateTime(tournament.event_date, tournament.event_start_time, tournament.event_end_time);
-        wrap.querySelector(".entry-card-title").textContent = tournament.name;
-        wrap.querySelector(".entry-card-venue").textContent = tournament.venue || t("entry.venueTBD", "会場未定");
-        wrap.setAttribute("aria-label", tournament.name + "（" + (isFull ? t("entry.waitlistBtn", "キャンセル待ちに申し込む") : t("entry.applyBtn", "この大会に申し込む")) + "）");
+        // 大会名・会場名はユーザー入力値のため、XSS対策としてtextContentで安全に挿入する（空の要素はCSSで消える）
+        const name = splitName(tournament.name);
+        const set = function (selector, text) { el.querySelector(selector).textContent = text || ""; };
+        set(".is-sport", tournament.sport_category);
+        set(".entry-card-date", formatDateTime(tournament.event_date, tournament.event_start_time, tournament.event_end_time));
+        set(".entry-card-title", name.title);
+        set(".entry-card-tag", name.tag);
+        set(".entry-card-venue", tournament.venue || t("entry.venueTBD", "会場未定"));
+        return el;
+    }
 
-        return wrap;
+    function renderCard(tournament, remaining, individual) {
+        const card = document.createElement("a");
+        card.className = "entry-card";
+        card.href = ENTRY_APP_BASE + "/apply/" + tournament.id;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        return fillCard(card, tournament, remaining, individual);
     }
 
     // 取得済みの大会データをキャッシュしておき、言語切り替え時は再取得せず再描画するだけにする
@@ -356,26 +393,26 @@
         });
     }
 
+    // トップの「各大会の詳しい案内」のカード（HTMLに書き出し済み）に、受付状況と参加数を足す。
+    // 大会一覧ページでは、すぐ上の一覧に同じ数字が出ているので足さない
+    function renderGuideSlots() {
+        if (!cachedTournaments || document.getElementById("entryTournamentList")) return;
+        cachedTournaments.forEach(function (item) {
+            const slots = document.querySelector('.tournament-guide [data-id="' + item.tournament.id + '"] .entry-card-slots');
+            if (slots) slots.innerHTML = slotsHtml(item.tournament, item.remaining, item.individual);
+        });
+    }
+
     // 右下のカードに出す「次の大会」：開催日が近い順に見て、まだ枠が残っている最初の大会
     function showNextTournament() {
-        if (typeof window.fcShowNextTournament !== "function" || !cachedTournaments.length) return;
-        const remainingText = function (item) {
-            const tour = item.tournament;
-            if (tour.entry_mode !== "individual" && item.remaining !== null) {
-                return { left: item.remaining, text: t("entry.remainingPrefix", "残り") + " " + Math.max(item.remaining, 0) + " / " + teamCapacityOf(tour) + " " + t("entry.teamsUnit", "チーム") };
-            }
-            if (item.individual && item.individual.individual_status !== "不成立") {
-                return { left: item.individual.remaining, text: t("entry.remainingPrefix", "残り") + " " + Math.max(item.individual.remaining, 0) + " / " + (item.individual.individual_capacity || 0) + " " + t("entry.peopleUnit", "人") };
-            }
-            return { left: 0, text: "" };
-        };
-        const item = cachedTournaments.find(function (i) { return remainingText(i).left > 0; }) || cachedTournaments[0];
-        const tour = item.tournament;
-        window.fcShowNextTournament({
-            meta: [tour.sport_category, formatDateTime(tour.event_date, tour.event_start_time, tour.event_end_time)].filter(Boolean).join("・"),
-            title: tour.name,
-            remaining: remainingText(item).text
-        });
+        const body = document.getElementById("floatingCtaBody");
+        if (!body || typeof window.fcShowNextTournament !== "function" || !cachedTournaments.length) return;
+        const item = cachedTournaments.find(function (i) {
+            return (i.tournament.entry_mode !== "individual" && i.remaining > 0) ||
+                (i.individual && i.individual.individual_status !== "不成立" && i.individual.remaining > 0);
+        }) || cachedTournaments[0];
+        fillCard(body, item.tournament, item.remaining, item.individual);
+        window.fcShowNextTournament();
     }
 
     async function loadEntryTournaments() {
@@ -395,6 +432,7 @@
             cachedTournaments = results;
             updateEntryFilterOptionAvailability();
             renderEntryList();
+            renderGuideSlots();
             showNextTournament();
             if (typeof window.refreshSportTabPanels === "function") window.refreshSportTabPanels();
         } catch (err) {
@@ -899,6 +937,7 @@
     // 言語切り替え時に再描画できるよう、グローバルに公開しておく
     window.refreshEntryTournamentList = function () {
         renderEntryList();
+        renderGuideSlots();
         if (typeof window.refreshSportTabPanels === "function") window.refreshSportTabPanels();
     };
 

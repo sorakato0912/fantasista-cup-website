@@ -254,18 +254,32 @@ async function renderStaticLists(today) {
   // 個人参加のみの大会の案内は、個人参加の常設ページ
   const guideOf = (t) => (t.entry_mode === 'individual' ? individualPage : slugOf.get(t.id));
 
+  // カードの形は entry-tournaments.js の fillCard（エントリーサイトの大会カードと同じ）にそろえる
+  const cardInfo = (t, extra = '') => {
+    const tags = [];
+    let title = t.name.trim();
+    for (let m; (m = title.match(/^【([^】]*)】\s*/)); title = title.slice(m[0].length)) if (!m[1].includes('個人参加')) tags.push(m[1]);
+    const [y, m, d] = t.event_date.split('-').map(Number);
+    const time = t.event_start_time && t.event_end_time ? ` ${hm(t.event_start_time)}-${hm(t.event_end_time)}` : '';
+    return `<div class="entry-card-info">
+                                <p class="entry-card-badges">${t.entry_mode !== 'individual' ? '<span class="entry-badge is-team">チーム参加</span>' : ''}${t.entry_mode !== 'team' ? '<span class="entry-badge is-individual">個人参加</span>' : ''}<span class="entry-badge is-sport">${esc(t.sport_category || '')}</span></p>
+                                <p class="entry-card-date">${y}/${m}/${d}（${WEEKDAYS[new Date(`${t.event_date}T00:00:00Z`).getUTCDay()]}）${time}</p>
+                                <h3 class="entry-card-title">${esc(title || t.name)}</h3>
+                                <p class="entry-card-tag">${esc(tags.join('／'))}</p>
+                                ${extra}
+                            </div>`;
+  };
   const cards = list.map((t) => `                        <a class="entry-card" href="${APPLY_BASE}${t.id}" target="_blank" rel="noopener noreferrer">
-                            <div class="entry-card-info">
-                                <p class="entry-card-date">${t.sport_category ? `<span class="entry-card-sport">${esc(t.sport_category)}</span>` : ''}${t.entry_mode !== 'team' ? '<span class="entry-card-individual">個人参加</span>' : ''}<span class="entry-card-datetext">${esc(dateTextOf(t.event_date))} ${timeText(t)}</span></p>
-                                <h3 class="entry-card-title">${esc(t.name)}</h3>
-                                <p class="entry-card-venue">${esc(t.venue || '会場未定')}${t.venue_address ? `（${esc(splitAddress(t.venue_address).address)}）` : ''}</p>
-                                ${feeText(t) ? `<p class="entry-card-venue">${esc(feeText(t))}</p>` : ''}
-                            </div>
+                            ${cardInfo(t, `<p class="entry-card-venue">${esc(t.venue || '会場未定')}${t.venue_address ? `（${esc(splitAddress(t.venue_address).address)}）` : ''}</p>
+                                <p class="entry-card-venue">${esc(feeText(t))}</p>`)}
                         </a>`).join('\n');
   const listHtml = list.length ? cards : '                        <p style="text-align:center; color:var(--text-faint);">現在募集中の大会はありません。</p>';
 
-  const guides = list.filter(guideOf).map((t) => `                            <li><a href="${guideOf(t)}.html">${esc(dateTextOf(t.event_date))} ${esc(t.name)}</a></li>`);
-  if (individualPage && !list.some((t) => t.entry_mode === 'individual')) guides.push(`                            <li><a href="${individualPage}.html">フットサル大会に1人で参加する（個人参加）</a></li>`);
+  const guides = list.filter(guideOf).map((t) => `                            <li><a class="entry-card" href="${guideOf(t)}.html" data-id="${t.id}">
+                            ${cardInfo(t, `<p class="entry-card-venue">${esc(t.venue || '会場未定')}</p>`)}
+                            <div class="entry-card-slots" data-nosnippet></div>
+                            </a></li>`);
+  if (individualPage && !list.some((t) => t.entry_mode === 'individual')) guides.push(`                            <li><a class="entry-card" href="${individualPage}.html"><span class="entry-card-title">フットサル大会に1人で参加する（個人参加）</span></a></li>`);
   const guideHtml = guides.length
     ? `                        <p class="tournament-guide-lead">各大会の詳しい案内（日程・参加費・賞品・よくある質問）</p>
                         <ul class="tournament-guide-list">
