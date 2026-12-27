@@ -148,10 +148,10 @@
       "type": "list",
       "items": [
         {
-          "text": "お支払い：指定口座へのお振り込み（振込先はお申し込み後にメッセージでご案内）、または当日現地での現金払い（事務手数料として参加費に2,000円を加算）"
+          "text": "お支払い：クレジットカード・PayPay・銀行振込、または当日現地での現金払い（事務手数料として参加費に2,000円を加算）。お選びいただける方法は申込画面に表示します"
         },
         {
-          "text": "お振り込みの期限：振込案内の送信から1週間以内（大会前日まで）"
+          "text": "お支払いの期限：クレジットカード・PayPayはお申し込みから24時間以内、銀行振込は1週間以内（大会前日まで）。お支払いを確認した時点でお申し込みが確定します"
         },
         {
           "text": "無料キャンセル：2027年1月1日（金）12:00まで（大会開催日の22日前の正午）。それ以降は参加費の全額がかかります"
@@ -216,7 +216,7 @@
       "type": "apply",
       "href": "https://entry.fantasista-cup.com/apply/9c1561c2-afce-4807-b779-81ca0cf6f59a",
       "text": "1月23日の大会に申し込む",
-      "note": "お振込先や集合時間など当日のご案内は、エントリーサイトの<a href=\"https://entry.fantasista-cup.com/messages\" target=\"_blank\" rel=\"noopener noreferrer\">メッセージ</a>でお送りします。"
+      "note": "集合時間など当日のご案内は、エントリーサイトの<a href=\"https://entry.fantasista-cup.com/messages\" target=\"_blank\" rel=\"noopener noreferrer\">メッセージ</a>でお送りします。"
     },
     {
       "type": "cta",
