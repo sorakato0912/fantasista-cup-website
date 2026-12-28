@@ -45,7 +45,7 @@
                     entryList.classList.add('is-inview');
                     io.disconnect();
                 }
-            }, { threshold: 0.15 });
+            }, { threshold: 0 });
             io.observe(entryList);
         } else {
             entryList.classList.add('is-inview');

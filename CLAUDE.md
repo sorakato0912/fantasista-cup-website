@@ -23,7 +23,8 @@ GitHub上で自動的にファイルが増えるようになったため、こ�
 
 ## そのほか
 
-- 大会一覧ページ（`tournaments.html`）・トップのDISCIPLINESの大会カード・右下の「次の大会」カードは、管理画面の大会データから自動で表示されます（共用の `entry-tournaments.js`）。大会一覧・トップの `<!-- static-... -->` の間と、トップの構造化データは上の自動公開が書き出すので、手で書き換えないでください。
+- 演出は控えめにする（2026-12-28 代表指示）。スプラッシュ画面（introOverlay）と「次の大会」ポップアップは付けない。フェードインは短くする。
+- 大会一覧ページ（`tournaments.html`）・トップのDISCIPLINESの大会カードは、管理画面の大会データから自動で表示されます（共用の `entry-tournaments.js`）。大会一覧・トップの `<!-- static-... -->` の間と、トップの構造化データは上の自動公開が書き出すので、手で書き換えないでください。
 - 既存の記事を直すときは、`scripts/report-data/*.json` を編集して `node scripts/generate-report.mjs <json> --update` で作り直します（`updatedISO` に書いた日付が更新日として表示されます）。記事のHTMLを直接編集すると、次に作り直したときに消えます。
 - 記事の料金・日程・定員・賞品・キャンセル期限は、各大会の申込ページ（entry.fantasista-cup.com/apply/…）と一致させてください。参加数・残り枠は、ダミーを含むことがあるため記事に書かないでください。
 - 記事は `scripts/generate-report.mjs` に `scripts/report-data/*.json` を渡して作ります。募集記事のJSONには `tournamentId` を入れてください（自動公開との二重作成を防ぐため）。

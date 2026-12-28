@@ -1,5 +1,5 @@
 // 👑 募集中の大会一覧（Supabaseから直接取得）
-// トップページ（DISCIPLINESの競技別カード・右下の「次の大会」カード）と
+// トップページ（DISCIPLINESの競技別カード）と
 // 大会一覧ページ（tournaments.html の絞り込み＋全大会カード）で共用する。
 // 各処理は対象の要素がないページでは何もしない。
 (function () {
@@ -403,20 +403,8 @@
         });
     }
 
-    // 右下のカードに出す「次の大会」：開催日が近い順に見て、まだ枠が残っている最初の大会
-    function showNextTournament() {
-        const body = document.getElementById("floatingCtaBody");
-        if (!body || typeof window.fcShowNextTournament !== "function" || !cachedTournaments.length) return;
-        const item = cachedTournaments.find(function (i) {
-            return (i.tournament.entry_mode !== "individual" && i.remaining > 0) ||
-                (i.individual && i.individual.individual_status !== "不成立" && i.individual.remaining > 0);
-        }) || cachedTournaments[0];
-        fillCard(body, item.tournament, item.remaining, item.individual);
-        window.fcShowNextTournament();
-    }
-
     async function loadEntryTournaments() {
-        // 一覧がないトップページでも、競技別カードと「次の大会」カードのために取得する
+        // 一覧がないトップページでも、競技別カードのために取得する
         try {
             const tournaments = await fetchOpenTournaments();
             const results = [];
@@ -433,7 +421,6 @@
             updateEntryFilterOptionAvailability();
             renderEntryList();
             renderGuideSlots();
-            showNextTournament();
             if (typeof window.refreshSportTabPanels === "function") window.refreshSportTabPanels();
         } catch (err) {
             // 取得に失敗したときは、HTMLに書き出してある一覧（自動公開が作ったもの）をそのまま残す

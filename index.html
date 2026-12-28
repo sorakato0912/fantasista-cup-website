@@ -568,98 +568,6 @@
          ページ全体でなめらかに動く（scroll-reveal.js） -->
     <div class="page-glow" aria-hidden="true"></div>
 
-    <!-- 👑 オープニング演出：黒背景にrogo2.pngがボヤっと浮かび、ボヤっと消えて本文へ
-         ・直接アクセス／初回訪問時はフルの演出
-         ・Q&Aページなど他ページからの遷移で到着した場合は、短い演出に統一（2重に見えないようにする）
-         ・他ページへ移動する際も同じ演出を表示してから遷移する -->
-    <div id="introOverlay" class="intro-overlay">
-        <div class="intro-inner">
-            <img src="rogo.png" alt="Fantasista Cup ロゴ" class="intro-logo">
-        </div>
-    </div>
-    <script>
-        (function () {
-            var overlay = document.getElementById('introOverlay');
-            if (!overlay) return;
-            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            if (reduceMotion) {
-                overlay.classList.add('intro-done');
-            } else {
-                var isTransition = false;
-                try { isTransition = sessionStorage.getItem('fcPageTransition') === '1'; } catch (err) {}
-                try { sessionStorage.removeItem('fcPageTransition'); } catch (err) {}
-
-                document.documentElement.style.overflow = 'hidden';
-
-                if (isTransition) {
-                    // 他ページからの遷移で到着：すでに表示された状態から、短くフェードアウトするだけ
-                    var logo = overlay.querySelector('.intro-logo');
-                    overlay.classList.add('intro-quick');
-                    overlay.style.transition = 'none';
-                    if (logo) logo.style.transition = 'none';
-                    overlay.classList.add('intro-in');
-                    void overlay.offsetWidth; // 強制リフロー（transition:noneを確実に反映させる）
-                    overlay.style.transition = '';
-                    if (logo) logo.style.transition = '';
-                    setTimeout(function () {
-                        overlay.classList.add('intro-out');
-                    }, 200);
-                    setTimeout(function () {
-                        overlay.classList.add('intro-done');
-                        document.documentElement.style.overflow = '';
-                    }, 700);
-                } else {
-                    // 直接アクセス・初回訪問：フルのオープニング演出
-                    requestAnimationFrame(function () {
-                        requestAnimationFrame(function () {
-                            overlay.classList.add('intro-in');
-                        });
-                    });
-                    setTimeout(function () {
-                        overlay.classList.add('intro-out');
-                    }, 1700);
-                    setTimeout(function () {
-                        overlay.classList.add('intro-done');
-                        document.documentElement.style.overflow = '';
-                    }, 2700);
-                }
-            }
-
-            // 👑 他ページ（Q&Aなど）へ移動する際も同じ演出を表示してから遷移する
-            document.addEventListener('click', function (e) {
-                var link = e.target.closest('a[href]');
-                if (!link || link.target === '_blank') return;
-                var url;
-                try {
-                    url = new URL(link.href, window.location.href);
-                } catch (err) {
-                    return;
-                }
-                if (url.origin !== window.location.origin) return; // 外部リンクは対象外
-                if (url.pathname === window.location.pathname) return; // 同一ページ内アンカーは対象外
-                if (!/\.html$/i.test(url.pathname)) return; // htmlページ間の移動のみ対象
-                if (reduceMotion) return; // アニメーション低減設定時はそのまま遷移
-
-                e.preventDefault();
-                try { sessionStorage.setItem('fcPageTransition', '1'); } catch (err) {}
-                var targetHref = link.href;
-                overlay.classList.add('intro-quick');
-                // 一度「非表示（ぼやけ・透明）」の状態にリセットしてから、次のフレームで確実にフェードインさせる
-                overlay.classList.remove('intro-in', 'intro-out', 'intro-done');
-                void overlay.offsetWidth;
-                requestAnimationFrame(function () {
-                    requestAnimationFrame(function () {
-                        overlay.classList.add('intro-in');
-                    });
-                });
-                setTimeout(function () {
-                    window.location.href = targetHref;
-                }, 500);
-            });
-        })();
-    </script>
-
     <!-- HERO SECTION -->
     <header id="top" class="hero">
         <video id="heroVideo" class="hero-video" muted loop playsinline preload="none" poster="hero-poster.jpg">
@@ -1223,47 +1131,19 @@
         <p class="footer-legal-link"><a href="privacy.html">プライバシーポリシー</a> ｜ <a href="tokushoho.html">特定商取引法に基づく表記</a></p>
     </footer>
 
-    <!-- 👑 フローティングCTA：Heroを過ぎてから右下に常に出す。次の大会のカードを出し、
-         ×で閉じると小さな「大会に参加する」タブになる（大会データが取れないときもタブ） -->
+    <!-- 👑 フローティングCTA：Heroを過ぎてから右下に小さな「大会に参加する」ボタンを出す -->
     <div class="floating-cta" id="floatingCta">
-        <div class="floating-cta-card" id="floatingCtaCard" hidden>
-            <button type="button" class="floating-cta-close" id="floatingCtaClose" aria-label="閉じる"></button>
-            <a href="tournaments.html" class="floating-cta-card-link">
-                <span class="floating-cta-eyebrow">NEXT TOURNAMENT</span>
-                <div class="floating-cta-body" id="floatingCtaBody"></div>
-                <span class="floating-cta-go">大会詳細はこちら</span>
-            </a>
-        </div>
         <a href="https://entry.fantasista-cup.com/apply" class="floating-cta-tab" id="floatingCtaTab"><span data-i18n="hero.cta">大会に参加する</span></a>
     </div>
     <script>
         (function () {
             const cta = document.getElementById('floatingCta');
             const hero = document.getElementById('top');
-            const card = document.getElementById('floatingCtaCard');
-            const tab = document.getElementById('floatingCtaTab');
             if (!cta || !hero || !('IntersectionObserver' in window)) return;
             // 上部の固定ナビバーに隠れている部分はHeroが見えていない扱いにする
             new IntersectionObserver(function (entries) {
                 cta.classList.toggle('is-visible', !entries[0].isIntersecting);
             }, { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
-
-            let closed = false;
-            try { closed = sessionStorage.getItem('fc_cta_closed') === '1'; } catch (err) {}
-
-            // entry-tournaments.js が #floatingCtaBody に次の大会を入れたあとに呼ぶ（呼ばれなければタブのまま）
-            window.fcShowNextTournament = function () {
-                if (closed) return;
-                card.hidden = false;
-                tab.hidden = true;
-            };
-
-            document.getElementById('floatingCtaClose').addEventListener('click', function () {
-                closed = true;
-                try { sessionStorage.setItem('fc_cta_closed', '1'); } catch (err) {}
-                card.hidden = true;
-                tab.hidden = false;
-            });
         })();
     </script>
 

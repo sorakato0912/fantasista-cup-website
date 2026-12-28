@@ -524,7 +524,7 @@ body {
 
 /* ENTRY：大会カードを上から順に少しずつ時間差で表示（絞り込みで一覧が変わるたびにも再生） */
 @keyframes fc-rise {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
 }
 
@@ -533,14 +533,14 @@ body {
 }
 
 .fc-motion #entryTournamentList.is-inview .entry-card {
-    animation: fc-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fc-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(2) { animation-delay: 0.09s; }
-.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(3) { animation-delay: 0.18s; }
-.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(4) { animation-delay: 0.27s; }
-.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(5) { animation-delay: 0.36s; }
-.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(n+6) { animation-delay: 0.45s; }
+.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(2) { animation-delay: 0.04s; }
+.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(3) { animation-delay: 0.08s; }
+.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(4) { animation-delay: 0.12s; }
+.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(5) { animation-delay: 0.16s; }
+.fc-motion #entryTournamentList.is-inview .entry-card:nth-child(n+6) { animation-delay: 0.2s; }
 
 /* 大会参加までの流れ：ラインは最後のステップ（04 大会当日）の丸で止める（長さは scroll-reveal.js が測る） */
 .steps-timeline::before {
@@ -596,8 +596,7 @@ body {
 
 /* ==========================================================================
    👑 フローティングCTA（右下）
-   画面右下に浮かぶ。次の大会のカード（中身はエントリーサイトの大会カードと同じ）を出し、
-   ×で閉じると小さな「大会に参加する」ボタンになる
+   画面右下に浮かぶ小さな「大会に参加する」ボタン
    ========================================================================== */
 .floating-cta {
     position: fixed;
@@ -617,115 +616,10 @@ body {
     transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s;
 }
 
-.floating-cta-card[hidden],
 .floating-cta-tab[hidden] {
     display: none;
 }
 
-/* --- 次の大会カード --- */
-.floating-cta-card {
-    position: relative;
-    width: 280px;
-    padding: 12px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(10, 17, 40, 0.22);
-}
-
-.floating-cta-card-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
-.floating-cta-eyebrow {
-    display: block;
-    margin-bottom: 6px;
-    color: #aa7c11;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 0.16em;
-}
-
-/* 幅が狭いので、参加数は大会詳細ページと同じ横一列にする */
-.floating-cta-body .entry-card-slots {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 4px 8px;
-    width: auto;
-    margin-top: 8px;
-    padding: 4px 8px;
-}
-.floating-cta-body .entry-slot {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 6px;
-}
-
-.floating-cta-go {
-    display: block;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 6px;
-    background: linear-gradient(to right, #aa7c11, #d4af37);
-    color: var(--navy-dark);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 20px;
-    text-align: center;
-    transition: opacity 0.15s ease;
-}
-
-.floating-cta-card-link:hover .floating-cta-go {
-    opacity: 0.9;
-}
-
-.floating-cta-card-link:focus-visible {
-    outline: 2px solid var(--gold-bright);
-    outline-offset: 4px;
-}
-
-/* 右上の×（丸い紺地にゴールドの細枠） */
-.floating-cta-close {
-    position: absolute;
-    top: -13px;
-    right: -13px;
-    z-index: 1;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1px solid var(--gold-bright);
-    background: var(--navy-dark);
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.floating-cta-close::before,
-.floating-cta-close::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 11px;
-    height: 1.5px;
-    background: var(--white);
-    transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.floating-cta-close::after {
-    transform: translate(-50%, -50%) rotate(-45deg);
-}
-
-.floating-cta-close:hover,
-.floating-cta-close:focus-visible {
-    background: #1c2541;
-}
-
-/* --- 閉じたあとの小さなボタン --- */
 .floating-cta-tab {
     display: inline-flex;
     align-items: center;

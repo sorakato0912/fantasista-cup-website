@@ -39,85 +39,6 @@ body {
     display: none;
 }
 
-/* ==========================================================================
-   👑 オープニング演出（黒背景 × ゴールドの文字がボヤっと浮かび上がって消える）
-   ========================================================================== */
-.intro-overlay {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    transition: opacity 1s ease;
-}
-
-.intro-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(14px, 3vw, 26px);
-}
-
-.intro-overlay .intro-logo {
-    height: clamp(160px, 32vw, 380px);
-    width: auto;
-    object-fit: contain;
-    filter: blur(18px) drop-shadow(0 0 35px rgba(212, 175, 55, 0.6));
-    opacity: 0;
-    transform: scale(0.9);
-    transition: filter 1.3s ease, opacity 1.3s ease, transform 1.3s ease;
-}
-
-.intro-overlay.intro-in .intro-logo {
-    filter: blur(0) drop-shadow(0 0 35px rgba(212, 175, 55, 0.6));
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* 消えるとき：先にロゴだけを黒い背景の上で消し切り、そのあとで黒い背景を消す。
-   以前はロゴ（1.3秒）のほうが背景（1秒）より遅く消えていたため、背景が透けてページが見え始めても
-   ぼかされて四角い塊になったロゴが残り、「四角い画像が載っている」ように見えていた。
-   ・ロゴ：0.45秒で消える。ぼかしは強めない（にじんで四角い塊に広がるのを防ぐ）
-   ・背景：0.3秒待ってから0.7秒で消える（合計1秒。各ページのスクリプトが1秒後に非表示にするのに合わせている） */
-.intro-overlay.intro-out {
-    opacity: 0;
-    transition: opacity 0.7s ease 0.3s;
-}
-
-.intro-overlay.intro-out .intro-logo {
-    opacity: 0;
-    transform: scale(1.04);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.intro-overlay.intro-done {
-    display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .intro-overlay {
-        display: none;
-    }
-}
-
-/* 👑 ページ間遷移時：オープニング演出を素早いバージョンで再利用するための上書き */
-.intro-overlay.intro-quick,
-.intro-overlay.intro-quick .intro-logo {
-    transition-duration: 0.45s !important;
-}
-
-/* 短縮版の消え方も通常版と同じ順番（ロゴが先、背景があと）。全体で0.5秒に収める */
-.intro-overlay.intro-quick.intro-out {
-    transition-duration: 0.28s !important;
-    transition-delay: 0.2s !important;
-}
-
-.intro-overlay.intro-quick.intro-out .intro-logo {
-    transition-duration: 0.2s !important;
-}
-
 /* 共通コンテナ */
 .container {
     width: 100%;
@@ -1581,7 +1502,6 @@ body {
    左に情報・右に受付状況と参加数。書体もエントリーサイトと同じゴシック体
    ========================================================================== */
 .entry-card,
-.floating-cta-body,
 .entry-filter-bar,
 .entry-filter-toggle {
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
