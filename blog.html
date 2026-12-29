@@ -163,6 +163,11 @@
             display: block;
             transition: transform 0.4s ease;
         }
+        /* 記事ごとのカバー（16:9・文字入り）は、切り抜かず全体を表示する */
+        .blog-card-thumb img[src^="blog-"][src$="-cover.jpg"] {
+            object-fit: contain;
+            background-color: var(--navy-dark);
+        }
         .blog-card:hover .blog-card-thumb img {
             transform: scale(1.06);
         }
@@ -385,7 +390,7 @@
 
                     <a href="blog-entry-f1c6c8d9.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="【優勝景品：最大15人分オリジナルユニフォーム作成権】Fantasista Soccer Championship Vol.5 2027年4月24日 奈良県橿原市のサッカー大会 参加チーム募集">
+                            <img src="blog-entry-f1c6c8d9-cover.jpg" alt="【優勝景品：最大15人分オリジナルユニフォーム作成権】Fantasista Soccer Championship Vol.5 2027年4月24日 奈良県橿原市のサッカー大会 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.12.24</p>
@@ -409,7 +414,7 @@
 
                     <a href="blog-entry-0ea11ccb.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista Futsal Cup 2027年3月27日 奈良・橿原のフットサル大会 参加チーム募集">
+                            <img src="blog-entry-0ea11ccb-cover.jpg" alt="Fantasista Futsal Cup 2027年3月27日 奈良・橿原のフットサル大会 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.12.06</p>
@@ -421,7 +426,7 @@
 
                     <a href="blog-entry-e37b24f1.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista Futsal Cup 2027年2月27日 奈良・橿原のフットサル大会 参加チーム募集">
+                            <img src="blog-entry-e37b24f1-cover.jpg" alt="Fantasista Futsal Cup 2027年2月27日 奈良・橿原のフットサル大会 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.11.27</p>
@@ -445,7 +450,7 @@
 
                     <a href="blog-entry-f884fa31.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="奈良・橿原のフットサル大会 Fantasista Futsal Cup 個人参加の募集">
+                            <img src="blog-entry-f884fa31-cover.jpg" alt="奈良・橿原のフットサル大会 Fantasista Futsal Cup 個人参加の募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.10.25</p>
@@ -457,7 +462,7 @@
 
                     <a href="blog-entry-9c1561c2.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista Futsal Cup 2027年1月23日 奈良・橿原のフットサル大会 参加チーム募集">
+                            <img src="blog-entry-9c1561c2-cover.jpg" alt="Fantasista Futsal Cup 2027年1月23日 奈良・橿原のフットサル大会 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.10.24</p>
@@ -469,7 +474,7 @@
 
                     <a href="blog-entry-e77ecc23.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista Cup Vol.4 2027年2月20日 奈良・橿原のサッカー大会 参加チーム募集">
+                            <img src="blog-entry-e77ecc23-cover.jpg" alt="Fantasista Cup Vol.4 2027年2月20日 奈良・橿原のサッカー大会 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.10.20</p>
@@ -493,7 +498,7 @@
 
                     <a href="blog-pk-vol1-entry.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista PK Championship Vol.1 2027年3月14日 奈良県葛城市 優勝賞金10万円のPK大会">
+                            <img src="blog-pk-vol1-entry-cover.jpg" alt="Fantasista PK Championship Vol.1 2027年3月14日 奈良県葛城市 優勝賞金10万円のPK大会">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.10.10</p>
@@ -505,7 +510,7 @@
 
                     <a href="blog-vol3-entry.html" class="blog-card">
                         <div class="blog-card-thumb">
-                            <img src="recruit-cover.jpg" alt="Fantasista Cup 参加チーム募集" loading="lazy">
+                            <img src="blog-vol3-entry-cover.jpg" alt="Fantasista Cup 参加チーム募集">
                         </div>
                         <div class="blog-card-body">
                             <p class="blog-card-date">2026.10.10</p>

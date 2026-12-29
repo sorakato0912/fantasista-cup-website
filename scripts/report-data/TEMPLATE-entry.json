@@ -1,5 +1,5 @@
 {
-  "_comment": "参加チーム募集記事のひな形。表紙画像は recruit-cover.jpg で固定。コピーして volX-entry.json として保存し、内容を埋めて generate-report.mjs で生成する。",
+  "_comment": "参加チーム募集記事のひな形。カバーは紺×金ベースで記事ごとに生成し、リポジトリ直下に <slug>-cover.jpg（300KB以下目安）で置いて ogImage に指定する（用意できるまでは recruit-cover.jpg）。コピーして volX-entry.json として保存し、内容を埋めて generate-report.mjs で生成する。",
   "volume": "Vol.X",
   "slug": "blog-volX-entry",
   "dateISO": "2026-01-01",
